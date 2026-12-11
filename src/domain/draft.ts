@@ -35,3 +35,8 @@ function tidy(message: string): string {
 }
 
 const capitalize = (text: string) => text.replace(/^\w/, (c) => c.toUpperCase())
+
+/** When the AI is unavailable: never lose the student's words, and guess nothing else. */
+export function offlineDraft(message: string): Draft {
+  return { category: '', location: '', summary: tidy(message) }
+}

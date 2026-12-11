@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { draftReport } from './draft'
+import { draftReport, offlineDraft } from './draft'
 
 describe('draftReport', () => {
   it('turns a clear message into a full draft', async () => {
@@ -19,5 +19,15 @@ describe('draftReport', () => {
     const draft = await draftReport("something's broken near the library")
     expect(draft.location).toBe('')
     expect(draft.category).toBe('Other')
+  })
+})
+
+describe('offlineDraft', () => {
+  it('keeps the message as the summary and leaves the rest to the student', () => {
+    expect(offlineDraft('  aircon is leaking in room 12 ')).toEqual({
+      category: '',
+      location: '',
+      summary: 'Aircon is leaking in room 12.',
+    })
   })
 })
