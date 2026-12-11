@@ -16,6 +16,9 @@ type Props = {
 
 export function ReportForm({ draft, sources, problems, onEdit, onSave }: Props) {
   const problemFor = (field: keyof Draft) => problems.find((problem) => problem.field === field)
+  /** Ties each control to its problem message, so screen readers announce what to fix. */
+  const describe = (field: keyof Draft) =>
+    problemFor(field) ? { 'aria-invalid': true, 'aria-describedby': `${field}-problem` } : {}
 
   return (
     <form
@@ -26,7 +29,7 @@ export function ReportForm({ draft, sources, problems, onEdit, onSave }: Props) 
       }}
     >
       <Field label="Category" source={sources.category} problem={problemFor('category')} id="category">
-        <select id="category" value={draft.category} onChange={(event) => onEdit('category', event.target.value)}>
+        <select id="category" {...describe('category')} value={draft.category} onChange={(event) => onEdit('category', event.target.value)}>
           <option value="">Pick one</option>
           {CATEGORIES.map((category) => (
             <option key={category}>{category}</option>
@@ -37,6 +40,7 @@ export function ReportForm({ draft, sources, problems, onEdit, onSave }: Props) 
       <Field label="Location" source={sources.location} problem={problemFor('location')} id="location">
         <input
           id="location"
+          {...describe('location')}
           value={draft.location}
           placeholder="e.g. Lab 2, Room 4, Library"
           onChange={(event) => onEdit('location', event.target.value)}
@@ -46,6 +50,7 @@ export function ReportForm({ draft, sources, problems, onEdit, onSave }: Props) 
       <Field label="What happened" source={sources.summary} problem={problemFor('summary')} id="summary">
         <textarea
           id="summary"
+          {...describe('summary')}
           rows={2}
           value={draft.summary}
           onChange={(event) => onEdit('summary', event.target.value)}
