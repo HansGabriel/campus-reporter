@@ -1,32 +1,56 @@
-# React + TypeScript + Vite
+# Campus Reporter
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Type a campus problem the way you'd text a friend. The AI drafts a report, plain code checks it, and you approve it before it's saved.
 
-Currently, two official plugins are available:
+Built for the **Code 99: CSS Hackathon 2027** keynote at Central Philippine University, *Vibes Don't Ship*.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # open the link it prints
+npm test         # 11 tests
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+No API key and no internet needed. The "AI" is a stand-in made of keyword rules in `src/domain/draft.ts`, so it works offline and the same way every time. Swap the inside of `draftReport()` for a real model call and everything else stays the same.
+
+## Try it
+
+1. Click **wifi keeps dropping in lab 2 after lunch**, then **Draft my report**. Every field is marked *AI suggested*. Press **Save report**.
+2. Click **something's broken near the library**. The location stays blank and the app asks for it, instead of guessing.
+3. Turn on **Pretend the AI is offline** and draft anything. Your words are kept and you fill in the rest.
+
+**Clear saved reports** resets the demo.
+
+## How it was built: not by vibe
+
+With [Matt Pocock's agent skills](https://github.com/mattpocock/skills), installed in `.claude/skills/`:
+
+| Step | Skill | What it left behind |
+|---|---|---|
+| Decide | `/grill-me` | The decisions in the spec |
+| Write it down | `/to-spec` | `.scratch/campus-reporter/spec.md` |
+| Slice it | `/to-tickets` | `.scratch/campus-reporter/issues/` |
+| Build | `/implement` + `/tdd` | `src/domain/*.test.ts`, red then green |
+| Review | `/code-review` | `.scratch/campus-reporter/review.md` |
+
+The UI was designed with [Impeccable](https://github.com/pbakaus/impeccable) (`/impeccable`). Product truth is in `PRODUCT.md`.
+
+Install the same skills in your own project:
+
+```bash
+npx skills@latest add mattpocock/skills    # pick setup-matt-pocock-skills too
+npx skills@latest add pbakaus/impeccable
+```
+
+Then run `/setup-matt-pocock-skills` once in your agent.
+
+## Code map
+
+| Path | What it does |
+|---|---|
+| `src/domain/draft.ts` | The stand-in AI: message in, draft out |
+| `src/domain/check.ts` | Plain code that decides what can be saved |
+| `src/domain/store.ts` | Saves approved reports in the browser |
+| `src/components/` | The screen |
+| `docs/DEMO.md` | The live demo script and prompts |
